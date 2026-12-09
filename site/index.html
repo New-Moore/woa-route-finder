@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WoA 航線利潤查詢</title>
+  <meta name="description" content="World of Airports 航線利潤查詢工具：依出發機場、目的地與機型篩選社群整理的航線利潤資料。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✈</span>
+      <div>
+        <h1>WoA 航線利潤查詢</h1>
+        <p class="tagline">World of Airports · 社群實測航線資料</p>
+      </div>
+    </div>
+    <div class="data-badge" id="dataBadge">資料載入中…</div>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="篩選條件">
+      <div class="field">
+        <span class="label">出發機場</span>
+        <div class="chips" id="depChips" role="radiogroup" aria-label="出發機場"></div>
+      </div>
+
+      <div class="filters">
+        <label class="field">
+          <span class="label">目的地</span>
+          <input id="destInput" type="search" placeholder="代碼、城市或國家，例如 JFK、東京、Japan" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="label">機型</span>
+          <select id="acSelect"></select>
+        </label>
+        <label class="field">
+          <span class="label">製造商</span>
+          <select id="makerSelect"><option value="">全部</option></select>
+        </label>
+        <div class="field">
+          <span class="label">類型</span>
+          <div class="seg" id="loadSeg">
+            <button type="button" data-v="" class="on">全部</button>
+            <button type="button" data-v="Passenger">客機</button>
+            <button type="button" data-v="Cargo">貨機</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">尺寸等級</span>
+          <div class="seg" id="sizeSeg"></div>
+        </div>
+        <div class="field range">
+          <span class="label">距離 (NM)</span>
+          <div class="range-inputs">
+            <input id="distMin" type="number" min="0" step="100" placeholder="最短">
+            <span>–</span>
+            <input id="distMax" type="number" min="0" step="100" placeholder="最長">
+          </div>
+        </div>
+        <label class="toggle">
+          <input id="testedOnly" type="checkbox">
+          <span>只看有玩家實測的航線</span>
+        </label>
+        <button type="button" class="ghost" id="resetBtn">清除條件</button>
+      </div>
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div class="results-bar">
+        <p id="summary">—</p>
+        <div class="results-actions">
+          <label class="perpage">每頁
+            <select id="pageSize"><option>50</option><option selected>100</option><option>250</option></select>
+          </label>
+          <button type="button" id="exportBtn">匯出 CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="table">
+          <thead><tr id="headRow"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>沒有符合條件的航線，試著放寬篩選條件。</div>
+        <div class="loading" id="loading" hidden><span class="spinner"></span><span id="loadingText">載入中…</span></div>
+      </div>
+      <nav class="pager" id="pager" aria-label="分頁"></nav>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <button type="button" class="drawer-close" data-close aria-label="關閉">×</button>
+      <div id="drawerBody"></div>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <p>
+      航線與機型資料來自社群整理的
+      <a id="sourceLink" href="https://docs.google.com/spreadsheets/d/1xPZPF4k-sLj20lAuRMT21fLLYmIyF7JqoBsyEC1a8R4" target="_blank" rel="noopener">WoA - Airliner Routes and Profits</a>
+      試算表（Geoball_TA 與 <span id="contribCount">眾多</span> 位社群貢獻者），資料的所有功勞歸於他們。本站每週自動同步，數字可能與遊戲內略有差異。
+    </p>
+    <p>非 World of Airports 官方網站。網站程式碼以 MIT 授權開源。</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
