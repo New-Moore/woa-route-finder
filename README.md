@@ -1,6 +1,6 @@
 # WoA 航線利潤查詢 · WoA Route Profit Finder
 
-[English](#english) · [開發筆記](docs/NOTES.md)
+[English](#english)
 
 《World of Airports》的航線利潤查詢網站。選出發機場、目的地和機型，就能看到每條航線的往返淨利、每小時淨利，以及玩家實測的數字。
 
@@ -55,7 +55,6 @@ site/index.html           網頁
 site/css/style.css        樣式
 site/js/app.js            篩選、排序、詳情、匯出
 site/js/i18n.js           中英文介面文字
-docs/NOTES.md             開發筆記
 site/data/                產生出來的資料（不進版控）
 ```
 
